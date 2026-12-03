@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'EstudioPomodoroHito3'
+rootProject.name = 'EstudioPomodoroFinal'
 include ':app'
