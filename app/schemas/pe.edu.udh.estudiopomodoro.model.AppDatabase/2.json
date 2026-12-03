@@ -1,0 +1,470 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "40acde237b392a5cb878c05323a3db19",
+    "entities": [
+      {
+        "tableName": "ambitos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nombre` TEXT NOT NULL, `claveNombre` TEXT NOT NULL, `tipo` TEXT NOT NULL, `descripcion` TEXT NOT NULL, `activo` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "claveNombre",
+            "columnName": "claveNombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descripcion",
+            "columnName": "descripcion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activo",
+            "columnName": "activo",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ambitos_claveNombre",
+            "unique": true,
+            "columnNames": [
+              "claveNombre"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ambitos_claveNombre` ON `${TABLE_NAME}` (`claveNombre`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "tareas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ambitoId` INTEGER NOT NULL, `titulo` TEXT NOT NULL, `claveTitulo` TEXT NOT NULL, `descripcion` TEXT NOT NULL, `completada` INTEGER NOT NULL, FOREIGN KEY(`ambitoId`) REFERENCES `ambitos`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ambitoId",
+            "columnName": "ambitoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "claveTitulo",
+            "columnName": "claveTitulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descripcion",
+            "columnName": "descripcion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completada",
+            "columnName": "completada",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_tareas_ambitoId",
+            "unique": false,
+            "columnNames": [
+              "ambitoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_tareas_ambitoId` ON `${TABLE_NAME}` (`ambitoId`)"
+          },
+          {
+            "name": "index_tareas_ambitoId_claveTitulo",
+            "unique": true,
+            "columnNames": [
+              "ambitoId",
+              "claveTitulo"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_tareas_ambitoId_claveTitulo` ON `${TABLE_NAME}` (`ambitoId`, `claveTitulo`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ambitos",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "ambitoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "metas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ambitoId` INTEGER NOT NULL, `semana` TEXT NOT NULL, `minutos` INTEGER NOT NULL, FOREIGN KEY(`ambitoId`) REFERENCES `ambitos`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ambitoId",
+            "columnName": "ambitoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "semana",
+            "columnName": "semana",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minutos",
+            "columnName": "minutos",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_metas_ambitoId",
+            "unique": false,
+            "columnNames": [
+              "ambitoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_metas_ambitoId` ON `${TABLE_NAME}` (`ambitoId`)"
+          },
+          {
+            "name": "index_metas_ambitoId_semana",
+            "unique": true,
+            "columnNames": [
+              "ambitoId",
+              "semana"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_metas_ambitoId_semana` ON `${TABLE_NAME}` (`ambitoId`, `semana`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ambitos",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "ambitoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "configuracion",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `trabajoMin` INTEGER NOT NULL, `cortoMin` INTEGER NOT NULL, `largoMin` INTEGER NOT NULL, `cadaLargo` INTEGER NOT NULL, `ciclosCompletados` INTEGER NOT NULL, `sonido` INTEGER NOT NULL, `vibracion` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trabajoMin",
+            "columnName": "trabajoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cortoMin",
+            "columnName": "cortoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "largoMin",
+            "columnName": "largoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cadaLargo",
+            "columnName": "cadaLargo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ciclosCompletados",
+            "columnName": "ciclosCompletados",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sonido",
+            "columnName": "sonido",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vibracion",
+            "columnName": "vibracion",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "sesiones",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `ambitoId` INTEGER NOT NULL, `tareaId` INTEGER NOT NULL, `inicioProgramado` INTEGER NOT NULL, `inicioReal` INTEGER NOT NULL, `cierreReal` INTEGER NOT NULL, `trabajoMin` INTEGER NOT NULL, `cortoMin` INTEGER NOT NULL, `largoMin` INTEGER NOT NULL, `cadaLargo` INTEGER NOT NULL, `usarDescanso` INTEGER NOT NULL, `estado` TEXT NOT NULL, `fase` TEXT NOT NULL, `estadoDescanso` TEXT NOT NULL, `restanteMs` INTEGER NOT NULL, `efectivoMs` INTEGER NOT NULL, `segundosEfectivos` INTEGER NOT NULL, `ultimoTickElapsed` INTEGER NOT NULL, FOREIGN KEY(`ambitoId`) REFERENCES `ambitos`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`tareaId`) REFERENCES `tareas`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ambitoId",
+            "columnName": "ambitoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tareaId",
+            "columnName": "tareaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inicioProgramado",
+            "columnName": "inicioProgramado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inicioReal",
+            "columnName": "inicioReal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cierreReal",
+            "columnName": "cierreReal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trabajoMin",
+            "columnName": "trabajoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cortoMin",
+            "columnName": "cortoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "largoMin",
+            "columnName": "largoMin",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cadaLargo",
+            "columnName": "cadaLargo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usarDescanso",
+            "columnName": "usarDescanso",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fase",
+            "columnName": "fase",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estadoDescanso",
+            "columnName": "estadoDescanso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "restanteMs",
+            "columnName": "restanteMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "efectivoMs",
+            "columnName": "efectivoMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "segundosEfectivos",
+            "columnName": "segundosEfectivos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoTickElapsed",
+            "columnName": "ultimoTickElapsed",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sesiones_ambitoId",
+            "unique": false,
+            "columnNames": [
+              "ambitoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sesiones_ambitoId` ON `${TABLE_NAME}` (`ambitoId`)"
+          },
+          {
+            "name": "index_sesiones_tareaId",
+            "unique": false,
+            "columnNames": [
+              "tareaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sesiones_tareaId` ON `${TABLE_NAME}` (`tareaId`)"
+          },
+          {
+            "name": "index_sesiones_inicioProgramado",
+            "unique": false,
+            "columnNames": [
+              "inicioProgramado"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sesiones_inicioProgramado` ON `${TABLE_NAME}` (`inicioProgramado`)"
+          },
+          {
+            "name": "index_sesiones_inicioReal",
+            "unique": false,
+            "columnNames": [
+              "inicioReal"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sesiones_inicioReal` ON `${TABLE_NAME}` (`inicioReal`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ambitos",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "ambitoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "tareas",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "tareaId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '40acde237b392a5cb878c05323a3db19')"
+    ]
+  }
+}
