@@ -18,8 +18,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
-        android:indeterminate="true"
         android:visibility="gone"
+        android:indeterminate="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -37,38 +37,124 @@
             android:orientation="vertical"
             android:padding="16dp">
             <TextView
-                android:id="@+id/tvTituloResumen"
+                android:id="@+id/tvTitulo"
                 style="@style/TituloPantalla"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="10dp"
                 android:text="@string/menu_resumen" />
             <TextView
-                android:id="@+id/tvAyudaResumen"
-                style="@style/TextoNormal"
+                android:id="@+id/tvSemana"
+                style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/ayuda_resumen" />
-            <TextView
-                android:id="@+id/tvTotales"
-                style="@style/TituloPantalla"
+                android:layout_marginBottom="10dp" />
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
-            <TextView
-                android:id="@+id/tvResumenAmbitos"
-                style="@style/TextoNormal"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnSemanaAnterior"
+                    style="@style/BotonPrincipal"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/anterior" />
+                <Button
+                    android:id="@+id/btnElegirSemana"
+                    style="@style/BotonPrincipal"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/elegir_fecha" />
+                <Button
+                    android:id="@+id/btnSemanaSiguiente"
+                    style="@style/BotonPrincipal"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/siguiente" />
+            </LinearLayout>
+            <Spinner
+                android:id="@+id/spFiltroAmbito"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:minHeight="48dp"
+                android:layout_marginBottom="8dp"
+                android:spinnerMode="dropdown" />
             <Button
                 android:id="@+id/btnRecargar"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/recargar" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/aplicar_filtros" />
+            <TextView
+                android:id="@+id/tvTotales"
+                style="@style/TituloPantalla"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/lblGrafico"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/minutos_dia" />
+            <pe.edu.udh.estudiopomodoro.view.GraficoSemanalView
+                android:id="@+id/graficoSemanal"
+                android:layout_width="match_parent"
+                android:layout_height="220dp" />
+            <TextView
+                android:id="@+id/lblAmbitos"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/por_ambito" />
+            <TextView
+                android:id="@+id/tvResumenAmbitos"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/lblTareas"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/por_tarea" />
+            <TextView
+                android:id="@+id/tvResumenTareas"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <Button
+                android:id="@+id/btnAjustarMetas"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/ajustar_metas" />
+            <Button
+                android:id="@+id/btnExportar"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/exportar_csv" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

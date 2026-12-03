@@ -18,8 +18,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
-        android:indeterminate="true"
         android:visibility="gone"
+        android:indeterminate="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -37,134 +37,102 @@
             android:orientation="vertical"
             android:padding="16dp">
             <TextView
-                android:id="@+id/tvTituloPlanificar"
+                android:id="@+id/tvTitulo"
                 style="@style/TituloPantalla"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/titulo_planificar" />
-            <TextView
-                android:id="@+id/tvEstado"
-                style="@style/TextoNormal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/menu_planificar" />
             <TextView
                 android:id="@+id/lblTarea"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_tarea"
-                android:labelFor="@id/etTarea" />
-            <EditText
-                android:id="@+id/etTarea"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="12dp"
-                android:hint="@string/hint_tarea"
-                android:inputType="textCapSentences"
-                android:maxLength="100"
-                android:importantForAutofill="no" />
-            <TextView
-                android:id="@+id/lblAmbito"
-                style="@style/EtiquetaFormulario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_ambito"
-                android:labelFor="@id/spAmbito" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/tarea"
+                android:labelFor="@id/spTarea" />
             <Spinner
-                android:id="@+id/spAmbito"
+                android:id="@+id/spTarea"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="8dp"
                 android:spinnerMode="dropdown" />
             <TextView
                 android:id="@+id/lblFecha"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_fecha"
+                android:layout_marginBottom="10dp"
+                android:text="@string/fecha"
                 android:labelFor="@id/etFecha" />
             <EditText
                 android:id="@+id/etFecha"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:layout_marginBottom="12dp"
+                android:padding="8dp"
                 android:hint="@string/hint_fecha"
                 android:inputType="date"
                 android:maxLength="10"
-                android:importantForAutofill="no" />
+                android:importantForAutofill="no"
+                android:focusable="false"
+                android:clickable="true" />
             <TextView
                 android:id="@+id/lblHora"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_hora"
+                android:layout_marginBottom="10dp"
+                android:text="@string/hora"
                 android:labelFor="@id/etHora" />
             <EditText
                 android:id="@+id/etHora"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:layout_marginBottom="12dp"
+                android:padding="8dp"
                 android:hint="@string/hint_hora"
                 android:inputType="time"
                 android:maxLength="5"
-                android:importantForAutofill="no" />
+                android:importantForAutofill="no"
+                android:focusable="false"
+                android:clickable="true" />
             <TextView
-                android:id="@+id/lblDuracion"
-                style="@style/EtiquetaFormulario"
+                android:id="@+id/tvConfiguracionSesion"
+                style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_duracion"
-                android:labelFor="@id/rgDuracion" />
-            <RadioGroup
-                android:id="@+id/rgDuracion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <RadioButton
-                    android:id="@+id/rb25"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:text="@string/duracion_25"
-                    android:checked="true" />
-                <RadioButton
-                    android:id="@+id/rb50"
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_marginStart="16dp"
-                    android:text="@string/duracion_50" />
-            </RadioGroup>
+                android:layout_marginBottom="10dp" />
             <CheckBox
                 android:id="@+id/cbDescanso"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="@string/cb_descanso"
+                android:text="@string/usar_descanso"
                 android:checked="true" />
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
             <Button
                 android:id="@+id/btnGuardarSesion"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:text="@string/btn_guardar" />
             <Button
                 android:id="@+id/btnVolverSesion"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/btn_volver" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/volver" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -33,4 +33,5 @@
         <item name="android:textColor">@color/blanco</item>
         <item name="backgroundTint">@color/colorPrimary</item>
     </style>
+    <style name="TituloFila"><item name="android:textSize">18sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/texto</item></style>
 </resources>

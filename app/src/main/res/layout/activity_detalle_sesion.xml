@@ -18,8 +18,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
-        android:indeterminate="true"
         android:visibility="gone"
+        android:indeterminate="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -37,144 +37,163 @@
             android:orientation="vertical"
             android:padding="16dp">
             <TextView
-                android:id="@+id/tvTituloDetalle"
+                android:id="@+id/tvTitulo"
                 style="@style/TituloPantalla"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/titulo_detalle" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/detalle_sesion" />
             <TextView
                 android:id="@+id/lblDetalleTarea"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_tarea" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/tarea" />
             <TextView
                 android:id="@+id/tvDetalleTarea"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleAmbito"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_ambito" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/menu_ambito" />
             <TextView
                 android:id="@+id/tvDetalleAmbito"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleDescripcion"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_descripcion" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/descripcion" />
             <TextView
                 android:id="@+id/tvDetalleDescripcion"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleFecha"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_fecha" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/fecha" />
             <TextView
                 android:id="@+id/tvDetalleFecha"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleHora"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_hora" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/hora" />
             <TextView
                 android:id="@+id/tvDetalleHora"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleDuracion"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_duracion" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/duracion" />
             <TextView
                 android:id="@+id/tvDetalleDuracion"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
-            <TextView
-                android:id="@+id/lblDetalleDescanso"
-                style="@style/EtiquetaFormulario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_descanso" />
-            <TextView
-                android:id="@+id/tvDetalleDescanso"
-                style="@style/TextoNormal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
             <TextView
                 android:id="@+id/lblDetalleEstado"
                 style="@style/EtiquetaFormulario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/label_estado" />
+                android:layout_marginBottom="10dp"
+                android:text="@string/estado" />
             <TextView
                 android:id="@+id/tvDetalleEstado"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/lblDetalleEfectivo"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/tiempo_efectivo" />
+            <TextView
+                android:id="@+id/tvDetalleEfectivo"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/lblDetalleDescanso"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/descansos" />
+            <TextView
+                android:id="@+id/tvDetalleDescanso"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
             <Button
                 android:id="@+id/btnTimer"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/ver_temporizador" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/abrir_timer" />
             <Button
                 android:id="@+id/btnEditarSesion"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:text="@string/editar" />
             <Button
                 android:id="@+id/btnEliminarSesion"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:text="@string/eliminar" />
             <Button
                 android:id="@+id/btnVolverDetalle"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/btn_volver_lista" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/volver" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

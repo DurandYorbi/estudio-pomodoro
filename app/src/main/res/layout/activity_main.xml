@@ -18,8 +18,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
-        android:indeterminate="true"
         android:visibility="gone"
+        android:indeterminate="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -41,56 +41,83 @@
                 style="@style/TituloPantalla"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="10dp"
                 android:text="@string/titulo_inicio" />
             <TextView
                 android:id="@+id/tvDescripcionInicio"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="10dp"
                 android:text="@string/inicio_descripcion" />
             <TextView
                 android:id="@+id/tvResumenInicio"
                 style="@style/TextoNormal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="10dp" />
+            <Button
+                android:id="@+id/btnContinuar"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/continuar_sesion" />
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
             <Button
                 android:id="@+id/btnRegistrarAmbito"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:text="@string/menu_ambito" />
+            <Button
+                android:id="@+id/btnTareas"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/menu_tareas" />
             <Button
                 android:id="@+id/btnPlanificarSesion"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/btn_planificar" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/menu_planificar" />
             <Button
                 android:id="@+id/btnVerSesiones"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="@string/btn_ver_sesiones" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/menu_sesiones" />
+            <Button
+                android:id="@+id/btnMetas"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/menu_metas" />
             <Button
                 android:id="@+id/btnResumen"
                 style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="6dp"
                 android:text="@string/menu_resumen" />
-            <TextView
-                android:id="@+id/tvAyudaInicio"
-                style="@style/TextoNormal"
+            <Button
+                android:id="@+id/btnConfiguracion"
+                style="@style/BotonPrincipal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="@string/inicio_ayuda" />
+                android:layout_marginBottom="6dp"
+                android:text="@string/menu_configuracion" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

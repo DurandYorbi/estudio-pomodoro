@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <ProgressBar
+        android:id="@+id/progreso"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="4dp"
+        android:visibility="gone"
+        android:indeterminate="true"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/progreso"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:id="@+id/tvTitulo"
+                style="@style/TituloPantalla"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/menu_configuracion" />
+            <TextView
+                android:id="@+id/tvAyuda"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/ayuda_configuracion" />
+            <TextView
+                android:id="@+id/lblTrabajo"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/trabajo_min"
+                android:labelFor="@id/etTrabajo" />
+            <EditText
+                android:id="@+id/etTrabajo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="48dp"
+                android:padding="8dp"
+                android:hint="@string/hint_25"
+                android:inputType="number"
+                android:maxLength="3"
+                android:importantForAutofill="no" />
+            <TextView
+                android:id="@+id/lblCorto"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/corto_min"
+                android:labelFor="@id/etCorto" />
+            <EditText
+                android:id="@+id/etCorto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="48dp"
+                android:padding="8dp"
+                android:hint="@string/hint_5"
+                android:inputType="number"
+                android:maxLength="2"
+                android:importantForAutofill="no" />
+            <TextView
+                android:id="@+id/lblLargo"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/largo_min"
+                android:labelFor="@id/etLargo" />
+            <EditText
+                android:id="@+id/etLargo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="48dp"
+                android:padding="8dp"
+                android:hint="@string/hint_15"
+                android:inputType="number"
+                android:maxLength="3"
+                android:importantForAutofill="no" />
+            <TextView
+                android:id="@+id/lblCiclos"
+                style="@style/EtiquetaFormulario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/cada_largo"
+                android:labelFor="@id/etCiclos" />
+            <EditText
+                android:id="@+id/etCiclos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="48dp"
+                android:padding="8dp"
+                android:hint="@string/hint_4"
+                android:inputType="number"
+                android:maxLength="2"
+                android:importantForAutofill="no" />
+            <CheckBox
+                android:id="@+id/cbSonido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/sonido"
+                android:checked="true" />
+            <CheckBox
+                android:id="@+id/cbVibracion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/vibracion"
+                android:checked="true" />
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
+            <Button
+                android:id="@+id/btnGuardarConfiguracion"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/btn_guardar" />
+            <TextView
+                android:id="@+id/tvEjemplosAyuda"
+                style="@style/TextoNormal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/ayuda_ejemplos" />
+            <Button
+                android:id="@+id/btnEjemplos"
+                style="@style/BotonPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/datos_ejemplo" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

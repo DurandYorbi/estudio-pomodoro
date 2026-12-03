@@ -11,6 +11,10 @@
         android:title="@string/menu_ambito"
         app:showAsAction="never" />
     <item
+        android:id="@+id/menuTareas"
+        android:title="@string/menu_tareas"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/menuPlanificar"
         android:title="@string/menu_planificar"
         app:showAsAction="never" />
@@ -19,7 +23,15 @@
         android:title="@string/menu_sesiones"
         app:showAsAction="never" />
     <item
+        android:id="@+id/menuMetas"
+        android:title="@string/menu_metas"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/menuResumen"
         android:title="@string/menu_resumen"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menuConfiguracion"
+        android:title="@string/menu_configuracion"
         app:showAsAction="never" />
 </menu>

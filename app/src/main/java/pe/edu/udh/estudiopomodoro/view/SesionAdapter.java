@@ -1,42 +1,26 @@
 package pe.edu.udh.estudiopomodoro.view;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.view.*;
+import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import pe.edu.udh.estudiopomodoro.R;
 import pe.edu.udh.estudiopomodoro.model.SesionDetalle;
+import pe.edu.udh.estudiopomodoro.model.negocio.Fechas;
 
-public class SesionAdapter extends RecyclerView.Adapter<SesionAdapter.SesionViewHolder> {
-    private final List<SesionDetalle> datos = new ArrayList<>();
-    private final OnSesionClickListener listener;
-    public interface OnSesionClickListener { void onSesionClick(SesionDetalle sesion); }
-    public SesionAdapter(OnSesionClickListener listener) { this.listener = listener; }
-    public void setDatos(List<SesionDetalle> nuevos) {
-        datos.clear(); datos.addAll(nuevos); notifyDataSetChanged();
-    }
-    @NonNull @Override public SesionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int tipo) {
-        return new SesionViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_sesion, parent, false));
-    }
-    @Override public void onBindViewHolder(@NonNull SesionViewHolder h, int posicion) {
-        SesionDetalle d = datos.get(posicion);
-        h.tarea.setText(d.sesion.tarea);
-        h.ambito.setText(d.nombreAmbito);
-        h.fecha.setText(h.itemView.getContext().getString(R.string.lista_sesion, d.sesion.fecha, d.sesion.hora, d.sesion.estado));
-        h.duracion.setText(h.itemView.getContext().getString(R.string.duracion_minutos, d.sesion.duracion));
-        h.itemView.setOnClickListener(v -> listener.onSesionClick(d));
-    }
-    @Override public int getItemCount() { return datos.size(); }
-    public static class SesionViewHolder extends RecyclerView.ViewHolder {
-        TextView tarea, ambito, fecha, duracion;
-        public SesionViewHolder(@NonNull View view) {
-            super(view);
-            tarea = view.findViewById(R.id.tvTareaItem); ambito = view.findViewById(R.id.tvAmbitoItem);
-            fecha = view.findViewById(R.id.tvFechaItem); duracion = view.findViewById(R.id.tvDuracionItem);
-        }
-    }
+public class SesionAdapter extends RecyclerView.Adapter<SesionAdapter.Fila> {
+    private final List<SesionDetalle> datos=new ArrayList<>();
+    public interface Click {void elegir(SesionDetalle d);}
+    private final Click detalle,timer;
+    public SesionAdapter(Click detalle,Click timer){this.detalle=detalle;this.timer=timer;}
+    public void setDatos(List<SesionDetalle> lista){datos.clear();datos.addAll(lista);notifyDataSetChanged();}
+    @NonNull @Override public Fila onCreateViewHolder(@NonNull ViewGroup p,int t){return new Fila(LayoutInflater.from(p.getContext()).inflate(R.layout.item_sesion,p,false));}
+    @Override public void onBindViewHolder(@NonNull Fila h,int p){SesionDetalle d=datos.get(p);h.tarea.setText(d.tituloTarea);h.ambito.setText(d.nombreAmbito);
+        h.fecha.setText(h.itemView.getContext().getString(R.string.lista_sesion,Fechas.fecha(d.sesion.inicioProgramado),Fechas.hora(d.sesion.inicioProgramado),d.sesion.estado));
+        h.duracion.setText(h.itemView.getContext().getString(R.string.lista_duracion,d.sesion.trabajoMin,String.format(Locale.getDefault(),"%.2f",d.sesion.efectivoMs/60000.0)));
+        h.itemView.setOnClickListener(v->detalle.elegir(d));h.timer.setOnClickListener(v->timer.elegir(d));}
+    @Override public int getItemCount(){return datos.size();}
+    public static class Fila extends RecyclerView.ViewHolder {TextView tarea,ambito,fecha,duracion;Button timer;
+        public Fila(View v){super(v);tarea=v.findViewById(R.id.tvTareaItem);ambito=v.findViewById(R.id.tvAmbitoItem);fecha=v.findViewById(R.id.tvFechaItem);duracion=v.findViewById(R.id.tvDuracionItem);timer=v.findViewById(R.id.btnFilaTimer);}}
 }

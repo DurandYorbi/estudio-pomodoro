@@ -18,8 +18,8 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="4dp"
-        android:indeterminate="true"
         android:visibility="gone"
+        android:indeterminate="true"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -33,40 +33,140 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <TextView
-            android:id="@+id/tvTituloLista"
+            android:id="@+id/tvTitulo"
             style="@style/TituloPantalla"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/titulo_sesiones" />
-        <TextView
-            android:id="@+id/tvAyudaLista"
-            style="@style/TextoNormal"
+            android:layout_marginBottom="10dp"
+            android:text="@string/menu_sesiones" />
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/ayuda_lista" />
-        <Button
-            android:id="@+id/btnNuevaSesion"
-            style="@style/BotonPrincipal"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/btnNuevaSesion"
+                style="@style/BotonPrincipal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/nueva_sesion" />
+            <Button
+                android:id="@+id/btnMostrarFiltros"
+                style="@style/BotonPrincipal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/filtros" />
+        </LinearLayout>
+        <ScrollView
+            android:id="@+id/panelFiltros"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="@string/nueva_sesion" />
+            android:layout_height="260dp"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/lblFiltroAmbito"
+                    style="@style/EtiquetaFormulario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/menu_ambito"
+                    android:labelFor="@id/spFiltroAmbito" />
+                <Spinner
+                    android:id="@+id/spFiltroAmbito"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginBottom="8dp"
+                    android:spinnerMode="dropdown" />
+                <TextView
+                    android:id="@+id/lblFiltroEstado"
+                    style="@style/EtiquetaFormulario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/estado"
+                    android:labelFor="@id/spFiltroEstado" />
+                <Spinner
+                    android:id="@+id/spFiltroEstado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginBottom="8dp"
+                    android:spinnerMode="dropdown" />
+                <EditText
+                    android:id="@+id/etBuscar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:hint="@string/buscar_tarea"
+                    android:inputType="textCapSentences"
+                    android:maxLength="100"
+                    android:importantForAutofill="no" />
+                <CheckBox
+                    android:id="@+id/cbFiltrarSemana"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/filtrar_semana"
+                    android:checked="false" />
+                <TextView
+                    android:id="@+id/tvSemana"
+                    style="@style/EtiquetaFormulario"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnSemanaAnterior"
+                        style="@style/BotonPrincipal"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/anterior" />
+                    <Button
+                        android:id="@+id/btnElegirSemana"
+                        style="@style/BotonPrincipal"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/elegir_fecha" />
+                    <Button
+                        android:id="@+id/btnSemanaSiguiente"
+                        style="@style/BotonPrincipal"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/siguiente" />
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnRecargar"
+                    style="@style/BotonPrincipal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/aplicar_filtros" />
+            </LinearLayout>
+        </ScrollView>
         <TextView
             android:id="@+id/tvEstado"
             style="@style/TextoNormal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/cargando" />
-        <Button
-            android:id="@+id/btnRecargar"
-            style="@style/BotonPrincipal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="@string/recargar" />
+            android:layout_marginBottom="10dp" />
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSesiones"
             android:layout_width="match_parent"
