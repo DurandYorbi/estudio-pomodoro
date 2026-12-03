@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK" />
+    <uses-permission
+        android:name="android.permission.VIBRATE" />
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_pomodoro"
@@ -15,32 +25,52 @@
         <activity
             android:name=".controller.RegistroAmbitoActivity"
             android:exported="false"
-            android:label="@string/titulo_ambito"
+            android:label="@string/form_ambito"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.TareasActivity"
+            android:exported="false"
+            android:label="@string/menu_tareas"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.FormularioTareaActivity"
+            android:exported="false"
+            android:label="@string/form_tarea"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.PlanificarSesionActivity"
             android:exported="false"
-            android:label="@string/titulo_planificar"
+            android:label="@string/menu_planificar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.SesionesActivity"
             android:exported="false"
-            android:label="@string/titulo_sesiones"
+            android:label="@string/menu_sesiones"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.DetalleSesionActivity"
             android:exported="false"
-            android:label="@string/titulo_detalle"
+            android:label="@string/detalle_sesion"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.TemporizadorActivity"
             android:exported="false"
-            android:label="@string/ver_temporizador"
+            android:label="@string/abrir_timer"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.MetasActivity"
+            android:exported="false"
+            android:label="@string/menu_metas"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.ResumenActivity"
             android:exported="false"
             android:label="@string/menu_resumen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.ConfiguracionActivity"
+            android:exported="false"
+            android:label="@string/menu_configuracion"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".controller.MainActivity"
@@ -52,5 +82,13 @@
                     android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".service.TemporizadorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Temporizador de estudio iniciado por el usuario con pausa y avisos de fin de intervalo" />
+        </service>
     </application>
 </manifest>
