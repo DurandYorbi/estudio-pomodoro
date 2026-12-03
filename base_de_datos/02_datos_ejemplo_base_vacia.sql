@@ -1,0 +1,13 @@
+PRAGMA foreign_keys=ON;
+BEGIN TRANSACTION;
+INSERT INTO ambitos(id,nombre,claveNombre,tipo,descripcion,activo) VALUES(1,'[Ejemplo] Redes','[ejemplo] redes','Asignatura','Datos de prueba',1);
+INSERT INTO ambitos(id,nombre,claveNombre,tipo,descripcion,activo) VALUES(2,'[Ejemplo] Proyecto móvil','[ejemplo] proyecto móvil','Proyecto','Datos de prueba',1);
+INSERT INTO tareas(id,ambitoId,titulo,claveTitulo,descripcion,completada) VALUES(1,1,'[Ejemplo] Subredes','[ejemplo] subredes','Práctica de IPv4',0);
+INSERT INTO tareas(id,ambitoId,titulo,claveTitulo,descripcion,completada) VALUES(2,2,'[Ejemplo] Diagramas UML','[ejemplo] diagramas uml','Revisar las relaciones',0);
+INSERT INTO metas(ambitoId,semana,minutos) SELECT 1,date('now','localtime','-'||((CAST(strftime('%w','now','localtime') AS INTEGER)+6)%7)||' days'),120;
+INSERT INTO metas(ambitoId,semana,minutos) SELECT 2,date('now','localtime','-'||((CAST(strftime('%w','now','localtime') AS INTEGER)+6)%7)||' days'),60;
+INSERT INTO sesiones(id,ambitoId,tareaId,inicioProgramado,inicioReal,cierreReal,trabajoMin,cortoMin,largoMin,cadaLargo,usarDescanso,estado,fase,estadoDescanso,restanteMs,efectivoMs,segundosEfectivos,ultimoTickElapsed) SELECT 1,1,1,CAST(strftime('%s',date('now','localtime')||' 08:00:00','utc') AS INTEGER)*1000,CAST(strftime('%s',date('now','localtime')||' 08:00:00','utc') AS INTEGER)*1000,(CAST(strftime('%s',date('now','localtime')||' 08:00:00','utc') AS INTEGER)*1000)+1500000,25,5,15,4,1,'Completada','Estudio','No aplica',0,1500000,1500,0;
+INSERT INTO sesiones(id,ambitoId,tareaId,inicioProgramado,inicioReal,cierreReal,trabajoMin,cortoMin,largoMin,cadaLargo,usarDescanso,estado,fase,estadoDescanso,restanteMs,efectivoMs,segundosEfectivos,ultimoTickElapsed) SELECT 2,1,1,CAST(strftime('%s',date('now','localtime')||' 09:00:00','utc') AS INTEGER)*1000,CAST(strftime('%s',date('now','localtime')||' 09:00:00','utc') AS INTEGER)*1000,(CAST(strftime('%s',date('now','localtime')||' 09:00:00','utc') AS INTEGER)*1000)+600000,25,5,15,4,1,'Cancelada','Estudio','No aplica',0,600000,600,0;
+INSERT INTO sesiones(id,ambitoId,tareaId,inicioProgramado,inicioReal,cierreReal,trabajoMin,cortoMin,largoMin,cadaLargo,usarDescanso,estado,fase,estadoDescanso,restanteMs,efectivoMs,segundosEfectivos,ultimoTickElapsed) SELECT 3,2,2,CAST(strftime('%s',date('now','localtime')||' 10:00:00','utc') AS INTEGER)*1000,CAST(strftime('%s',date('now','localtime')||' 10:00:00','utc') AS INTEGER)*1000,(CAST(strftime('%s',date('now','localtime')||' 10:00:00','utc') AS INTEGER)*1000)+1500000,25,5,15,4,1,'Completada','Estudio','No aplica',0,1500000,1500,0;
+UPDATE configuracion SET ciclosCompletados=2 WHERE id=1;
+COMMIT;
