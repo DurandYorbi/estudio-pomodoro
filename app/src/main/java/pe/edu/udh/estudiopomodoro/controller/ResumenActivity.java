@@ -25,6 +25,7 @@ public class ResumenActivity extends BaseActivity {
         if(b!=null)exportacion=b.getString("csv");filtro=findViewById(R.id.spFiltroAmbito);
         findViewById(R.id.btnSemanaAnterior).setOnClickListener(v->mover(-1));findViewById(R.id.btnSemanaSiguiente).setOnClickListener(v->mover(1));
         findViewById(R.id.btnElegirSemana).setOnClickListener(v->{LocalDate d=LocalDate.parse(semana);new DatePickerDialog(this,(p,y,m,dia)->{semana=Fechas.lunes(LocalDate.of(y,m+1,dia)).toString();cargar();},d.getYear(),d.getMonthValue()-1,d.getDayOfMonth()).show();});
+        findViewById(R.id.btnHistorial).setOnClickListener(v->abrir(SesionesActivity.class));
         findViewById(R.id.btnRecargar).setOnClickListener(v->cargar());
         findViewById(R.id.btnAjustarMetas).setOnClickListener(v->startActivity(new Intent(this,MetasActivity.class).putExtra("semana",semana)));
         findViewById(R.id.btnExportar).setOnClickListener(v->{if(reporte==null)return;exportacion=ExportadorCsv.crear(reporte);

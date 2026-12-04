@@ -17,6 +17,7 @@ public class TareasActivity extends BaseActivity {
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);preparar(R.layout.activity_tareas,true);filtro=findViewById(R.id.spFiltroAmbito);
         RecyclerView lista=findViewById(R.id.rvTareas);lista.setLayoutManager(new LinearLayoutManager(this));adapter=new TareaAdapter(this::opciones);lista.setAdapter(adapter);
+        findViewById(R.id.btnAmbitos).setOnClickListener(v->abrir(AmbitosActivity.class));
         findViewById(R.id.btnNuevaTarea).setOnClickListener(v->abrir(FormularioTareaActivity.class));
         findViewById(R.id.btnRecargar).setOnClickListener(v->cargar());
     }
@@ -26,7 +27,9 @@ public class TareasActivity extends BaseActivity {
             for(int i=0;i<lista.size();i++)if(lista.get(i).id==seleccionado)filtro.setSelection(i+1);cargar();});
     }
     private void cargar(){long ambito=filtro.getSelectedItemPosition()>0&&filtro.getSelectedItemPosition()<=ambitos.size()?ambitos.get(filtro.getSelectedItemPosition()-1).id:0;
-        ejecutar(()->repositorio.tareas(ambito),lista->{adapter.setDatos(lista);TextView t=findViewById(R.id.tvEstado);t.setText(R.string.vacio_tareas);t.setVisibility(lista.isEmpty()?View.VISIBLE:View.GONE);});
+        ejecutar(()->repositorio.tareas(ambito),lista->{int estado=((Spinner)findViewById(R.id.spEstadoTarea)).getSelectedItemPosition();
+            List<TareaDetalle> visibles=new ArrayList<>();for(TareaDetalle d:lista)if(estado==0||(estado==2)==d.tarea.completada)visibles.add(d);
+            adapter.setDatos(visibles);TextView t=findViewById(R.id.tvEstado);t.setText(R.string.vacio_tareas);t.setVisibility(visibles.isEmpty()?View.VISIBLE:View.GONE);});
     }
     private void opciones(TareaDetalle d){new AlertDialog.Builder(this).setTitle(d.tarea.titulo).setItems(new String[]{getString(R.string.editar),getString(d.tarea.completada?R.string.reabrir_tarea:R.string.completar_tarea),getString(R.string.eliminar)},(dialog,p)->{
         if(p==0)abrirConId(FormularioTareaActivity.class,d.tarea.id);

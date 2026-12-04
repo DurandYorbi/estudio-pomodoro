@@ -32,30 +32,19 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-        <TextView
-            android:id="@+id/tvTitulo"
-            style="@style/TituloPantalla"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:text="@string/menu_tareas" />
-        <Spinner
+
+        <Button android:id="@+id/btnAmbitos" style="@style/BotonSecundario" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_ambito"/><Spinner
             android:id="@+id/spFiltroAmbito"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:layout_marginBottom="8dp"
             android:spinnerMode="dropdown" />
-        <Button
-            android:id="@+id/btnNuevaTarea"
-            style="@style/BotonPrincipal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            android:text="@string/nueva_tarea" />
+
+        <Spinner android:id="@+id/spEstadoTarea" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="Estado de las tareas" android:entries="@array/filtro_tareas"/>
         <Button
             android:id="@+id/btnRecargar"
-            style="@style/BotonPrincipal"
+            style="@style/BotonSecundario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="6dp"
@@ -71,6 +60,6 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@color/blanco" />
+            android:paddingBottom="80dp" android:clipToPadding="false" />
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+<com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/btnNuevaTarea" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="20dp" android:contentDescription="@string/nueva_tarea" app:backgroundTint="@color/colorPrimary" app:tint="@color/blanco" app:srcCompat="@drawable/ic_add" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"/></androidx.constraintlayout.widget.ConstraintLayout>

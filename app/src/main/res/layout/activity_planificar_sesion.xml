@@ -35,7 +35,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp"
+ android:background="@drawable/tarjeta"
+ android:layout_margin="12dp">
             <TextView
                 android:id="@+id/tvTitulo"
                 style="@style/TituloPantalla"
@@ -72,7 +74,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
+                android:padding="14dp"
                 android:hint="@string/hint_fecha"
                 android:inputType="date"
                 android:maxLength="10"
@@ -93,7 +95,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
+                android:padding="14dp"
                 android:hint="@string/hint_hora"
                 android:inputType="time"
                 android:maxLength="5"

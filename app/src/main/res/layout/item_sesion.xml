@@ -4,8 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="12dp"
-    android:background="?attr/selectableItemBackground"
+    android:padding="18dp"
+    android:background="@drawable/tarjeta"
+ android:foreground="?attr/selectableItemBackground"
+ android:layout_marginBottom="10dp"
     android:clickable="true"
     android:focusable="true">
     <TextView

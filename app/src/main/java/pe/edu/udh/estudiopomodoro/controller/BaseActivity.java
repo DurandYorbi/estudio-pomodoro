@@ -19,9 +19,21 @@ public abstract class BaseActivity extends AppCompatActivity {
     private final Map<View,Boolean> habilitados = new HashMap<>();
     protected interface Respuesta<T> { void recibir(T valor); }
     protected void preparar(int layout,boolean volver) {
-        setContentView(layout);repositorio=Repositorio.getInstance(this);
+        android.widget.LinearLayout marco=new android.widget.LinearLayout(this);
+        marco.setOrientation(android.widget.LinearLayout.VERTICAL);
+        View contenido=getLayoutInflater().inflate(layout,marco,false);
+        marco.addView(contenido,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+        setContentView(marco);repositorio=Repositorio.getInstance(this);
+        boolean principal=getClass()==MainActivity.class||getClass()==TareasActivity.class||getClass()==ResumenActivity.class||getClass()==ConfiguracionActivity.class;
+        if(principal||getClass()==TemporizadorActivity.class){
+            com.google.android.material.bottomnavigation.BottomNavigationView nav=(com.google.android.material.bottomnavigation.BottomNavigationView)getLayoutInflater().inflate(R.layout.navegacion,marco,false);
+            marco.addView(nav);
+            int elegido=getClass()==TareasActivity.class?R.id.nav_tareas:getClass()==ResumenActivity.class?R.id.nav_reporte:getClass()==ConfiguracionActivity.class?R.id.nav_ajustes:R.id.nav_inicio;
+            nav.setSelectedItemId(elegido);
+            nav.setOnItemSelectedListener(item->{Class<?> destino=item.getItemId()==R.id.nav_tareas?TareasActivity.class:item.getItemId()==R.id.nav_reporte?ResumenActivity.class:item.getItemId()==R.id.nav_ajustes?ConfiguracionActivity.class:MainActivity.class;abrir(destino);return true;});
+        }
         setSupportActionBar((Toolbar)findViewById(R.id.toolbar));
-        if(getSupportActionBar()!=null)getSupportActionBar().setDisplayHomeAsUpEnabled(volver);
+        if(getSupportActionBar()!=null)getSupportActionBar().setDisplayHomeAsUpEnabled(volver&&!principal);
     }
     protected <T> void ejecutar(Callable<T> trabajo,Respuesta<T> respuesta) {
         if(trabajando)return;
@@ -62,7 +74,13 @@ public abstract class BaseActivity extends AppCompatActivity {
         if(estado!=null){estado.setVisibility(View.VISIBLE);estado.setText(mensaje);}
     }
     protected void mensaje(int id){Toast.makeText(this,id,Toast.LENGTH_SHORT).show();}
-    protected void abrir(Class<?> pantalla){startActivity(new Intent(this,pantalla));}
+    protected void abrir(Class<?> pantalla){
+        if(getClass()==pantalla)return;
+        boolean principal=pantalla==MainActivity.class||pantalla==TareasActivity.class||pantalla==ResumenActivity.class||pantalla==ConfiguracionActivity.class;
+        if(principal&&getClass()!=MainActivity.class){
+            startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("destino",pantalla.getSimpleName()));
+        }else startActivity(new Intent(this,pantalla));
+    }
     protected void abrirConId(Class<?> pantalla,long id){startActivity(new Intent(this,pantalla).putExtra("id",id));}
     protected boolean vacio(EditText e) {
         if(!e.getText().toString().trim().isEmpty())return false;
@@ -87,7 +105,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         else if(id==R.id.menuResumen)destino=ResumenActivity.class;
         else if(id==R.id.menuConfiguracion)destino=ConfiguracionActivity.class;
         else return super.onOptionsItemSelected(item);
-        if(getClass()!=destino)startActivity(new Intent(this,destino).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+        abrir(destino);
         return true;
     }
 }

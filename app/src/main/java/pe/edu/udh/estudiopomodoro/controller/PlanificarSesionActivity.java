@@ -20,7 +20,6 @@ public class PlanificarSesionActivity extends BaseActivity {
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);preparar(R.layout.activity_planificar_sesion,true);id=getIntent().getLongExtra("id",0);
         tarea=findViewById(R.id.spTarea);fecha=findViewById(R.id.etFecha);hora=findViewById(R.id.etHora);descanso=findViewById(R.id.cbDescanso);
-        long inicial=System.currentTimeMillis()+300000;fecha.setText(Fechas.fecha(inicial));hora.setText(Fechas.hora(inicial));
         fecha.setOnClickListener(v->{LocalDate d=LocalDate.now();try{d=Instant.ofEpochMilli(Fechas.combinar(fecha.getText().toString(),"00:00")).atZone(ZoneId.systemDefault()).toLocalDate();}catch(Exception e){}
             new DatePickerDialog(this,(picker,y,m,dia)->fecha.setText(String.format(Locale.ROOT,"%02d/%02d/%04d",dia,m+1,y)),d.getYear(),d.getMonthValue()-1,d.getDayOfMonth()).show();});
         hora.setOnClickListener(v->{LocalTime h=LocalTime.now();new TimePickerDialog(this,(picker,hh,mm)->hora.setText(String.format(Locale.ROOT,"%02d:%02d",hh,mm)),h.getHour(),h.getMinute(),true).show();});

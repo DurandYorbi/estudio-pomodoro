@@ -42,7 +42,7 @@ public class MetasActivity extends BaseActivity {
         });
     }
     private void editar(Ambito a,MetaSemanal anterior,String semanaElegida){
-        EditText minutos=new EditText(this);minutos.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);minutos.setHint(R.string.hint_meta);
+        EditText minutos=new EditText(this);minutos.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);minutos.setContentDescription(getString(R.string.minutos_meta));
         minutos.setPadding(36,16,36,16);if(anterior!=null)minutos.setText(String.valueOf(anterior.minutos));
         AlertDialog d=new AlertDialog.Builder(this).setTitle(a.nombre).setMessage(getString(R.string.meta_semana,Fechas.rango(semanaElegida)))
                 .setView(minutos).setNegativeButton(R.string.no,null).setPositiveButton(R.string.btn_guardar,null).create();

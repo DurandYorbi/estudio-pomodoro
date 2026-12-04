@@ -105,7 +105,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:minHeight="48dp"
-                    android:padding="8dp"
+                    android:padding="14dp"
                     android:hint="@string/buscar_tarea"
                     android:inputType="textCapSentences"
                     android:maxLength="100"
@@ -129,7 +129,7 @@
                     android:orientation="horizontal">
                     <Button
                         android:id="@+id/btnSemanaAnterior"
-                        style="@style/BotonPrincipal"
+                        style="@style/BotonSecundario"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
@@ -137,7 +137,7 @@
                         android:text="@string/anterior" />
                     <Button
                         android:id="@+id/btnElegirSemana"
-                        style="@style/BotonPrincipal"
+                        style="@style/BotonSecundario"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
@@ -145,7 +145,7 @@
                         android:text="@string/elegir_fecha" />
                     <Button
                         android:id="@+id/btnSemanaSiguiente"
-                        style="@style/BotonPrincipal"
+                        style="@style/BotonSecundario"
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
@@ -154,7 +154,7 @@
                 </LinearLayout>
                 <Button
                     android:id="@+id/btnRecargar"
-                    style="@style/BotonPrincipal"
+                    style="@style/BotonSecundario"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"

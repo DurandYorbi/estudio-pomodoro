@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_inicio" android:icon="@drawable/ic_inicio" android:title="Inicio"/>
+    <item android:id="@+id/nav_tareas" android:icon="@drawable/ic_tareas" android:title="Tareas"/>
+    <item android:id="@+id/nav_reporte" android:icon="@drawable/ic_reporte" android:title="Reporte"/>
+    <item android:id="@+id/nav_ajustes" android:icon="@drawable/ic_ajustes" android:title="Ajustes"/>
+</menu>

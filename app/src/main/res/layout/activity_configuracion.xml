@@ -35,14 +35,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-            <TextView
-                android:id="@+id/tvTitulo"
-                style="@style/TituloPantalla"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:text="@string/menu_configuracion" />
+            android:padding="20dp"
+ android:background="@drawable/tarjeta"
+ android:layout_margin="12dp">
+
             <TextView
                 android:id="@+id/tvAyuda"
                 style="@style/TextoNormal"
@@ -64,8 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
-                android:hint="@string/hint_25"
+                android:padding="14dp"
                 android:inputType="number"
                 android:maxLength="3"
                 android:importantForAutofill="no" />
@@ -83,8 +78,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
-                android:hint="@string/hint_5"
+                android:padding="14dp"
                 android:inputType="number"
                 android:maxLength="2"
                 android:importantForAutofill="no" />
@@ -102,8 +96,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
-                android:hint="@string/hint_15"
+                android:padding="14dp"
                 android:inputType="number"
                 android:maxLength="3"
                 android:importantForAutofill="no" />
@@ -121,8 +114,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:minHeight="48dp"
-                android:padding="8dp"
-                android:hint="@string/hint_4"
+                android:padding="14dp"
                 android:inputType="number"
                 android:maxLength="2"
                 android:importantForAutofill="no" />
@@ -162,7 +154,7 @@
                 android:text="@string/ayuda_ejemplos" />
             <Button
                 android:id="@+id/btnEjemplos"
-                style="@style/BotonPrincipal"
+                style="@style/BotonSecundario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"

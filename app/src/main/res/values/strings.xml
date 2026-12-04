@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Estudio Pomodoro</string>
-    <string name="titulo_inicio">Mi tiempo de estudio</string>
-    <string name="inicio_descripcion">Organiza tus tareas, cumple tus metas y revisa tu avance semanal.</string>
+    <string name="titulo_inicio">Hola, estudiante</string>
+    <string name="inicio_descripcion">Tu estudio, a tu ritmo</string>
     <string name="menu_inicio">Inicio</string>
     <string name="menu_ambito">Asignaturas y proyectos</string>
     <string name="menu_tareas">Tareas</string>
     <string name="menu_planificar">Planificar sesión</string>
     <string name="menu_sesiones">Sesiones e historial</string>
     <string name="menu_metas">Metas semanales</string>
-    <string name="menu_resumen">Reporte semanal</string>
-    <string name="menu_configuracion">Configuración Pomodoro</string>
-    <string name="inicio_sin_activa">No hay una sesión iniciada. Planifica una sesión o revisa las que tienes pendientes.</string>
+    <string name="menu_resumen">Reporte</string>
+    <string name="menu_configuracion">Ajustes</string>
+    <string name="inicio_sin_activa">Planifica tu próximo bloque de estudio.</string>
     <string name="inicio_activa">%1$s · %2$s</string>
     <string name="continuar_sesion">Continuar sesión activa</string>
     <string name="nuevo_ambito">Nuevo ámbito</string>
@@ -30,16 +30,16 @@
     <string name="estado">Estado</string>
     <string name="tiempo_efectivo">Tiempo efectivo registrado</string>
     <string name="descansos">Descansos</string>
-    <string name="hint_nombre">Ejemplo: Redes</string>
-    <string name="hint_descripcion">Agrega una descripción</string>
-    <string name="hint_tarea">Ejemplo: Practicar subredes</string>
+
+
+
     <string name="hint_fecha">dd/mm/aaaa</string>
     <string name="hint_hora">HH:mm</string>
-    <string name="hint_meta">Ejemplo: 120</string>
-    <string name="hint_25">25</string>
-    <string name="hint_5">5</string>
-    <string name="hint_15">15</string>
-    <string name="hint_4">4</string>
+
+
+
+
+
     <string name="btn_guardar">Guardar</string>
     <string name="volver">Volver</string>
     <string name="editar">Editar</string>
@@ -70,8 +70,8 @@
     <string name="cargando">Cargando…</string>
     <string name="error_vacio">Completa este campo</string>
     <string name="error_bd">No se pudo completar la operación. Intenta nuevamente.</string>
-    <string name="vacio_ambitos">Todavía no hay asignaturas o proyectos. Registra el primero.</string>
-    <string name="vacio_tareas">No hay tareas para mostrar. Crea una tarea dentro de una asignatura o proyecto.</string>
+    <string name="vacio_ambitos">Aún no hay asignaturas o proyectos.</string>
+    <string name="vacio_tareas">No hay tareas para mostrar.</string>
     <string name="vacio_sesiones">No hay sesiones con estos filtros. Puedes planificar una nueva sesión.</string>
     <string name="ayuda_ambitos">Pulsa un registro para editarlo, archivarlo o eliminarlo.</string>
     <string name="sin_ambitos_activos">Primero registra o reactiva una asignatura o un proyecto.</string>
@@ -84,9 +84,9 @@
     <string name="tipo_proyecto">Proyecto</string>
     <string name="usar_descanso">Ofrecer descanso al completar el estudio</string>
     <string name="config_copiada">Trabajo: %1$d min · Descanso corto: %2$d min · Largo: %3$d min cada %4$d bloques. Esta sesión conserva estos valores.</string>
-    <string name="config_guardada">Configuración guardada. Se aplicará a las nuevas sesiones.</string>
+    <string name="config_guardada">Ajustes guardados para las próximas sesiones.</string>
     <string name="ayuda_configuracion">Ajusta la duración de las próximas sesiones. Las sesiones ya planificadas conservan su configuración.</string>
-    <string name="ayuda_ejemplos">Opcional: carga registros identificados como [Ejemplo] para probar el historial y los reportes. Solo está disponible si todavía no tienes datos.</string>
+    <string name="ayuda_ejemplos">Solo disponible si no hay registros.</string>
     <string name="datos_ejemplo">Cargar datos de ejemplo</string>
     <string name="confirmar_ejemplos">Se guardarán datos de prueba marcados como [Ejemplo]. Solo se permite en una base de datos vacía. ¿Continuar?</string>
     <string name="cargar_ejemplos">Cargar</string>
@@ -97,16 +97,16 @@
     <string name="tarea_fila">%1$s · %2$s %3$s</string>
     <string name="ambito_archivado">· Ámbito archivado</string>
     <string name="duracion_minutos">%1$d minutos</string>
-    <string name="abrir_timer">Abrir temporizador</string>
+    <string name="abrir_timer">Temporizador</string>
     <string name="pomodoro">Pomodoro</string>
-    <string name="iniciar_reanudar">Iniciar / continuar estudio</string>
+    <string name="iniciar_reanudar">Iniciar o continuar</string>
     <string name="pausar">Pausar</string>
-    <string name="iniciar_descanso">Iniciar / continuar descanso</string>
+    <string name="iniciar_descanso">Continuar descanso</string>
     <string name="cancelar_sesion">Detener y guardar tiempo</string>
     <string name="fase_estado">%1$s · %2$s</string>
     <string name="minutos_efectivos">Estudio acumulado: %1$s min</string>
-    <string name="timer_ayuda">El temporizador sigue funcionando al cambiar de pantalla. Si el proceso se interrumpe inesperadamente, se recupera en pausa sin sumar el tiempo de cierre.</string>
-    <string name="descanso_pendiente">El estudio ya quedó registrado. Puedes iniciar o continuar el descanso, o terminarlo. El descanso no suma tiempo de estudio.</string>
+    <string name="timer_ayuda">Puedes salir de esta pantalla: el temporizador continúa.</string>
+    <string name="descanso_pendiente">Estudio guardado. Continúa el descanso o termínalo.</string>
     <string name="timer_terminado">Sesión cerrada. Puedes revisar su tiempo en el reporte semanal.</string>
     <string name="detalle_descansos">Corto: %1$d min · Largo: %2$d min cada %3$d bloques · %4$s</string>
     <string name="error_servicio">No se pudo mantener el temporizador en segundo plano. La sesión quedó pausada.</string>
@@ -140,12 +140,12 @@
     <string name="cumplimiento">Meta: %1$d min · Cumplimiento: %2$s%%</string>
     <string name="reporte_tarea">%1$s\n%2$s · %3$s min</string>
     <string name="reporte_vacio">Esta semana no tiene estudio registrado en sesiones cerradas.</string>
-    <string name="criterio_reporte">Se suman sesiones completadas y canceladas según la semana en que se iniciaron. Las pausas y los descansos se excluyen.</string>
+    <string name="criterio_reporte">Tiempo de estudio de sesiones cerradas.</string>
     <string name="fecha_hora">Fecha y hora</string>
     <string name="trabajo_min">Trabajo (1 a 180 minutos)</string>
     <string name="corto_min">Descanso corto (1 a 60 minutos)</string>
-    <string name="largo_min">Descanso largo (hasta 120 minutos)</string>
-    <string name="cada_largo">Descanso largo cada cuántos bloques (1 a 12)</string>
+    <string name="largo_min">Descanso largo (entre el corto y 120 min)</string>
+    <string name="cada_largo">Bloques por descanso largo (1 a 12)</string>
     <string name="sonido">Sonido al terminar</string>
     <string name="vibracion">Vibración al terminar</string>
     <string name="regla_campos">Completa el nombre o el título y revisa la longitud de los campos.</string>
@@ -177,4 +177,4 @@
     <string-array name="estados_sesion"><item>Todos los estados</item><item>Planificada</item><item>En curso</item><item>Pausada</item><item>Completada</item><item>Cancelada</item></string-array>
     <string-array name="dias_semana"><item>Lunes</item><item>Martes</item><item>Miércoles</item><item>Jueves</item><item>Viernes</item><item>Sábado</item><item>Domingo</item></string-array>
     <string-array name="dias_cortos"><item>Lun</item><item>Mar</item><item>Mié</item><item>Jue</item><item>Vie</item><item>Sáb</item><item>Dom</item></string-array>
-</resources>
+<string name="avance_semanal">Avance semanal</string><string name="proximas_tareas">Tareas pendientes</string><string name="sin_pendientes">No tienes tareas pendientes.</string><string name="avance_inicio">%1$s / %2$d min · %3$d sesiones completadas</string><string name="sin_meta_inicio">%1$s min estudiados · Define tus metas en Reporte</string><string name="minutos_meta">Minutos (1 a 10080)</string><string-array name="filtro_tareas"><item>Todas las tareas</item><item>Pendientes</item><item>Completadas</item></string-array></resources>

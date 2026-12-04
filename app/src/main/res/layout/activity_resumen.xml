@@ -35,14 +35,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-            <TextView
-                android:id="@+id/tvTitulo"
-                style="@style/TituloPantalla"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:text="@string/menu_resumen" />
+            android:padding="20dp"
+ android:background="@drawable/tarjeta"
+ android:layout_margin="12dp">
+
             <TextView
                 android:id="@+id/tvSemana"
                 style="@style/EtiquetaFormulario"
@@ -55,7 +51,7 @@
                 android:orientation="horizontal">
                 <Button
                     android:id="@+id/btnSemanaAnterior"
-                    style="@style/BotonPrincipal"
+                    style="@style/BotonSecundario"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
@@ -63,7 +59,7 @@
                     android:text="@string/anterior" />
                 <Button
                     android:id="@+id/btnElegirSemana"
-                    style="@style/BotonPrincipal"
+                    style="@style/BotonSecundario"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
@@ -71,7 +67,7 @@
                     android:text="@string/elegir_fecha" />
                 <Button
                     android:id="@+id/btnSemanaSiguiente"
-                    style="@style/BotonPrincipal"
+                    style="@style/BotonSecundario"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
@@ -87,7 +83,7 @@
                 android:spinnerMode="dropdown" />
             <Button
                 android:id="@+id/btnRecargar"
-                style="@style/BotonPrincipal"
+                style="@style/BotonSecundario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
@@ -143,18 +139,18 @@
                 android:layout_marginBottom="10dp" />
             <Button
                 android:id="@+id/btnAjustarMetas"
-                style="@style/BotonPrincipal"
+                style="@style/BotonSecundario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
                 android:text="@string/ajustar_metas" />
             <Button
                 android:id="@+id/btnExportar"
-                style="@style/BotonPrincipal"
+                style="@style/BotonSecundario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
                 android:text="@string/exportar_csv" />
-        </LinearLayout>
+        <Button android:id="@+id/btnHistorial" style="@style/BotonSecundario" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_sesiones"/></LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

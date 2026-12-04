@@ -46,6 +46,7 @@ public class TemporizadorActivity extends BaseActivity {
     private void mostrar(SesionDetalle d){
         sesion=d.sesion;texto(R.id.tvTareaTimer,d.tituloTarea);texto(R.id.tvFaseTimer,getString(R.string.fase_estado,sesion.fase,sesion.estado.equals("Completada")?sesion.estadoDescanso:sesion.estado));
         long ms=LogicaTemporizador.restanteVisible(sesion,SystemClock.elapsedRealtime()),seg=(ms+999)/1000;
+        ((pe.edu.udh.estudiopomodoro.view.AnilloTemporizador)findViewById(R.id.anilloTimer)).mostrar(ms,(sesion.fase.equals("Estudio")?sesion.trabajoMin:sesion.fase.equals("Descanso largo")?sesion.largoMin:sesion.cortoMin)*60000L);
         texto(R.id.tvTiempo,String.format(Locale.ROOT,"%02d:%02d",seg/60,seg%60));texto(R.id.tvEfectivoTimer,getString(R.string.minutos_efectivos,minutos(sesion.efectivoMs)));
         boolean disponible=sesion.estado.equals("Planificada")||sesion.estado.equals("En curso")||sesion.estado.equals("Pausada")||
                 (sesion.estado.equals("Completada")&&(sesion.estadoDescanso.equals("Pendiente")||sesion.estadoDescanso.equals("Pausado")||sesion.estadoDescanso.equals("En curso")));
